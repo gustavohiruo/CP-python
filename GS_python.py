@@ -1,6 +1,6 @@
 # GS 2025 - PYTHON
 # Sistema de Cadastro e Análise de Profissões do Futuro
-# Integrantes: Gustavo Hiruo RM:567625, Gabriel Amparo RM:568274,Enrico RM566824
+# Integrantes: Gustavo Hiruo RM:567625, Gabriel Amparo RM:568274, Enrico RM:566824
 
 # Questão 1: Cadastro de Profissões
 def cadastrar_profissoes():
@@ -67,6 +67,38 @@ def filtrar_profissoes(lista_profissoes, taxa_minima):
     return profissoes_filtradas
 
 
+# NOVA FUNÇÃO: Retorna informações do HumanTwin
+def obter_informacoes_humantwin():
+    """
+    Retorna as informações principais do projeto HumanTwin.
+
+    Retorna um dicionário com a descrição e os pilares do HumanTwin.
+    """
+    informacoes = {
+        "descricao": "O HumanTwin é um gêmeo digital profissional que utiliza inteligência artificial para mapear habilidades, prever tendências de carreira e orientar a evolução profissional em tempo real.",
+        "pilares": [
+            {
+                "nome": "Diagnóstico Inteligente",
+                "descricao": "Cria um modelo digital do usuário analisando experiências, competências, gaps e potenciais evolutivos."
+            },
+            {
+                "nome": "Previsão do Futuro da Carreira",
+                "descricao": "Monitora tendências do mercado, avalia risco de automação e identifica funções emergentes compatíveis."
+            },
+            {
+                "nome": "Trilhas Evolutivas Personalizadas",
+                "descricao": "Propõe um plano semanal de desenvolvimento baseado em micro-habilidades, cursos rápidos, certificações e desafios práticos."
+            },
+            {
+                "nome": "Sistema de Alertas Proativos",
+                "descricao": "Envia notificações e recomendações imediatas em caso de mudanças relevantes do mercado."
+            }
+        ]
+    }
+
+    return informacoes
+
+
 # Questão 3: Cálculo do Crescimento Total
 def calcular_crescimento_total(lista_profissoes):
     """
@@ -128,9 +160,10 @@ def menu_principal():
         print("\n--- MENU PRINCIPAL ---")
         print("1. Cadastrar profissões")
         print("2. Filtrar profissões por taxa de crescimento")
-        print("3. Exibir todas as profissões cadastradas")
-        print("4. Calcular crescimento total")
-        print("5. Sair")
+        print("3. Exibir informações do HumanTwin")
+        print("4. Exibir todas as profissões cadastradas")
+        print("5. Calcular crescimento total")
+        print("6. Sair")
 
         opcao = input("\nEscolha uma opção: ")
 
@@ -169,13 +202,31 @@ def menu_principal():
                         print(f"\nNenhuma profissão encontrada com taxa >= {taxa_min}%")
 
             case "3":
+                # Exibe informações do HumanTwin
+                print("\n" + "=" * 60)
+                print("INFORMAÇÕES DO HUMANTWIN")
+                print("=" * 60)
+
+                info = obter_informacoes_humantwin()
+
+                print(f"\n{info['descricao']}")
+                print(f"\n{'Pilares:':^60}")
+                print("-" * 60)
+
+                for i, pilar in enumerate(info['pilares'], 1):
+                    print(f"\n{i}. {pilar['nome']}")
+                    print(f"   {pilar['descricao']}")
+
+                print("\n" + "=" * 60 + "\n")
+
+            case "4":
                 # Exibe todas as profissões
                 if not profissoes:
                     print("\nNenhuma profissão cadastrada ainda!")
                 else:
                     exibir_profissoes(profissoes)
 
-            case "4":
+            case "5":
                 # Calcula o crescimento total
                 if not profissoes:
                     print("\nNenhuma profissão cadastrada ainda!")
@@ -183,13 +234,14 @@ def menu_principal():
                     crescimento = calcular_crescimento_total(profissoes)
                     print(f"\nCrescimento total de todas as profissões: {crescimento:.2f}%")
 
-            case "5":
+            case "6":
                 # Encerra o programa
                 print("\nEncerrando o programa. Até logo!")
                 break
 
             case _:
                 # Opção inválida
-                print("\nOpção inválida! Escolha uma opção de 1 a 5.")
+                print("\nOpção inválida! Escolha uma opção de 1 a 6.")
+
 
 menu_principal()
